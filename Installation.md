@@ -8,7 +8,7 @@ implementation files(getProjectDir().parent + "/opmodeloader.aar")
 ```
 
 Add these lines to the end of the file.
-```
+```gradle
 def quickStartDir = "/src/main/java/lua"
 
 quickStartDir = getProjectDir().toString() + quickStartDir;
@@ -17,22 +17,20 @@ def sdkDir = "";
 
 def file = new File("local.properties");
 file.eachLine {
-    if(it.startsWith("sdk.dir="))
-    {
-        sdkDir = it.split("sdk.dir=")[1];
-    }
+  if(it.startsWith("sdk.dir="))
+    sdkDir = it.split("sdk.dir=")[1];
 }
 
 tasks.register('uploadAdb', Exec) {
-    def adb = "$sdkDir/platform-tools/adb"
-    ignoreExitValue = true
-    commandLine adb, "push", "$quickStartDir/lua", "/sdcard/lua"
+  def adb = "$sdkDir/platform-tools/adb"
+  ignoreExitValue = true
+  commandLine adb, "push", "$quickStartDir/lua", "/sdcard/lua"
 }
 
 tasks.register('upload', Exec) {
-    def prgm = "$quickStartDir/pack"
-    workingDir = quickStartDir
-    commandLine prgm
+  def prgm = "$quickStartDir/pack"
+  workingDir = quickStartDir
+  commandLine prgm
 }
 ```
 Note: Make sure that the quickStartDir variable points to the place you put the quickstart.
